@@ -1,11 +1,14 @@
 import "./App.css";
 import { questions } from "./questions";
+import QuestionCard from "./components/QuestionCard";
 import { useState } from "react";
 
 type Screen = "start" | "quiz" | "results";
 
 function App() {
   const [screen, setScreen] = useState<Screen>("start");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const currentQuestion = questions[currentIndex];
 
   return (
     <main>
@@ -23,7 +26,13 @@ function App() {
           </button>
         </>
       )}
-      {screen === "quiz" && <p>Hér koma spurningarnar</p>}
+      {screen === "quiz" && (
+        <QuestionCard
+          question={currentQuestion}
+          questionNumber={currentIndex + 1}
+          totalQuestions={questions.length}
+        />
+      )}
       {screen === "results" && <p>Hér koma niðurstöður</p>}
     </main>
   );
