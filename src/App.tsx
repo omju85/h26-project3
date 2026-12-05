@@ -8,11 +8,22 @@ type Screen = "start" | "quiz" | "results";
 function App() {
   const [screen, setScreen] = useState<Screen>("start");
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+
   const currentQuestion = questions[currentIndex];
+
+  function handleAnswer(index: number) {
+    setSelectedAnswer(index);
+    if (index === currentQuestion.correctIndex) {
+      setScore(score + 1);
+    }
+  }
 
   return (
     <main>
       <h1>The "Unbearable Questions of Being" Quiz</h1>
+      <p>Stig: {score}</p>
       {screen === "start" && (
         <>
           <p>
@@ -31,6 +42,8 @@ function App() {
           question={currentQuestion}
           questionNumber={currentIndex + 1}
           totalQuestions={questions.length}
+          selectedAnswer={selectedAnswer}
+          onAnswer={handleAnswer}
         />
       )}
       {screen === "results" && <p>Hér koma niðurstöður</p>}
