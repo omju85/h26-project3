@@ -12,11 +12,21 @@ function App() {
   const [score, setScore] = useState(0);
 
   const currentQuestion = questions[currentIndex];
+  const isLast = currentIndex === questions.length - 1;
 
   function handleAnswer(index: number) {
     setSelectedAnswer(index);
     if (index === currentQuestion.correctIndex) {
       setScore(score + 1);
+    }
+  }
+
+  function handleNext() {
+    if (isLast) {
+      setScreen("results");
+    } else {
+      setCurrentIndex(currentIndex + 1);
+      setSelectedAnswer(null);
     }
   }
 
@@ -29,7 +39,7 @@ function App() {
           <p>
             Í gegnum mannkynssöguna hafa komið upp tímabil þar sem fólk var að
             leika sér með hættulega þekkingu eins og t.d. witchcraft. Sumt fólk
-            tapaði lífinu bara við það að eltast við svona visku.
+            tapaði lífinu bara við það eitt að eltast við svona visku.
           </p>
           <p>Hérna koma nokkur dæmi um hættulega visku.</p>
           <button onClick={() => setScreen("quiz")}>
@@ -38,13 +48,19 @@ function App() {
         </>
       )}
       {screen === "quiz" && (
-        <QuestionCard
-          question={currentQuestion}
-          questionNumber={currentIndex + 1}
-          totalQuestions={questions.length}
-          selectedAnswer={selectedAnswer}
-          onAnswer={handleAnswer}
-        />
+        <>
+          <QuestionCard
+            question={currentQuestion}
+            questionNumber={currentIndex + 1}
+            totalQuestions={questions.length}
+            selectedAnswer={selectedAnswer}
+            onAnswer={handleAnswer}
+          />
+
+          <button onClick={handleNext} disabled={selectedAnswer === null}>
+            Næsta spurning
+          </button>
+        </>
       )}
       {screen === "results" && <p>Hér koma niðurstöður</p>}
     </main>
