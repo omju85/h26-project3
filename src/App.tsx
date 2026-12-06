@@ -1,6 +1,7 @@
 import "./App.css";
 import { questions } from "./questions";
 import QuestionCard from "./components/QuestionCard";
+import Results from "./components/Results";
 import { useState } from "react";
 
 type Screen = "start" | "quiz" | "results";
@@ -30,10 +31,25 @@ function App() {
     }
   }
 
+  function resetQuiz() {
+    setCurrentIndex(0);
+    setSelectedAnswer(null);
+    setScore(0);
+  }
+
+  function handleRestart() {
+    resetQuiz();
+    setScreen("quiz");
+  }
+
+  function handleBackToStart() {
+    resetQuiz();
+    setScreen("start");
+  }
+
   return (
     <main>
       <h1>The "Unbearable Questions of Being" Quiz</h1>
-      <p>Stig: {score}</p>
       {screen === "start" && (
         <>
           <p>
@@ -62,7 +78,14 @@ function App() {
           </button>
         </>
       )}
-      {screen === "results" && <p>Hér koma niðurstöður</p>}
+      {screen === "results" && (
+        <Results
+          score={score}
+          totalQuestions={questions.length}
+          onRestart={handleRestart}
+          onBackToStart={handleBackToStart}
+        />
+      )}
     </main>
   );
 }
