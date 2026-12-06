@@ -1,9 +1,80 @@
-.correct {
-  background-color: green;
-  color: black;
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
 }
 
-.wrong {
-  background-color: red;
-  color: black;
+h1 {
+  text-align: center;
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75 1.25rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.options button {
+  background-color: var(--color-option);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.options .correct {
+  background-color: var(--color-correct);
+  border-color: var(--color-correct);
+  color: white;
+}
+
+.options .wrong {
+  background-color: var(--color-wrong);
+  border-color: var(--color-wrong);
+  color: white;
+}
+
+.options button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.question-number {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@media (max-width: 500px) {
+  .options {
+    grid-template-columns: 1fr;
+  }
 }

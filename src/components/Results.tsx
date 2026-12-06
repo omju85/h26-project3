@@ -14,7 +14,7 @@ function Results({
   const wrong = totalQuestions - score;
 
   return (
-    <div>
+    <div className="card">
       <h2>Niðurstöðurnar</h2>
       <p>Rétt svör: {score}</p>
       <p>Röng svör: {wrong}</p>

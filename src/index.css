@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap");
+
+:root {
+  --color-bg: #0b1020;
+  --color-card: #141c36;
+  --color-option: #1c2648;
+  --color-border: #2a3766;
+  --color-accent: #4a7dff;
+  --color-accent-light: #9db8ff;
+  --color-text: #e6e1d3;
+  --color-text-muted: #8b93ad;
+  --color-correct: #2f9e5e;
+  --color-wrong: #c23b3b;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: Georgia, serif;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: "Cinzel", serif;
+  color: var(--color-accent-light);
+}

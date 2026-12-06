@@ -31,8 +31,8 @@ function QuestionCard({
   }
 
   return (
-    <div>
-      <p>
+    <div className="card">
+      <p className="question-number">
         Spurning {questionNumber} af {totalQuestions}
       </p>
       <h2>{question.question}</h2>
